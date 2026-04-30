@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manila Odyssey Tours - DOT Accredited Manila Tours & Tagaytay Adventures</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DOT Accredited Manila Odyssey Tours offers authentic city tours, Tagaytay & Taal adventures, cultural experiences. Book now for 5-star rated tours!">
+  <meta name="business:contact_data:country" content="PH">
+  <meta name="business:contact_data:locality" content="Manila">
+  <meta property="og:title" content="Manila Odyssey Tours">
+  <meta property="og:description" content="Discover Manila with DOT accredited guides">
+<link rel="icon" href="logo.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta property="og:image" content="logo.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+
+<style>
+    body.modal-open { overflow: hidden; }
+    .modal::-webkit-scrollbar { width: 8px; }
+    .modal::-webkit-scrollbar-thumb { background: #eab308; border-radius: 4px; }
+    /* Logo animation - slide in from left */
+    @keyframes slideInLeft {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .logo-animate {
+      animation: slideInLeft 1s ease-out forwards;
+    }
+    /* Floating logo animation */
+    @keyframes floatIn {
+      0% { transform: translateY(50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .logo-float-animate {
+      animation: floatIn 1.5s ease-out forwards;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      font-size: 2rem;
+      transition: background 0.2s;
+    }
+    .whatsapp-float:hover { background: #128c7e; }
+  </style>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "gold-500": "#eab308",
+            "gold-600": "#ca8a04",
+            "emerald-900": "#064e3b",
+            "emerald-800": "#166534",
+            "emerald-100": "#d1fae5",
+            "emerald-50": "#f0fdf4"
+          }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TourOperator",
+    "name": "Manila Odyssey Tours",
+    "description": "DOT Accredited tour operator specializing in Manila city tours, Tagaytay, and cultural adventures.",
+    "url": "https://manilaodysseytours.com",
+    "telephone": "+63-917-123-4567",
+    "email": "info@manilaodysseytours.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Manila",
+      "addressCountry": "PH"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Manila Tours",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Intramuros Tour"
+          }
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body class="bg-white text-gray-800 scroll-smooth">
+
+<!-- HEADER / NAVIGATION -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur shadow-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+    <a href="#" class="flex items-center gap-2 font-bold text-2xl text-emerald-900" aria-label="Manila Odyssey Tours - Home">
+      <img src="logo.png" alt="Manila Odyssey Tours logo" class="h-12 w-14 object-contain shadow-md rounded">
+      Manila Odyssey Tours
+    </a>
+
+<nav class="hidden md:flex gap-8 items-center font-medium">
+      <a href="#home" class="nav-link hover:text-emerald-700 transition">Home</a>
+      <a href="#tours" class="nav-link hover:text-emerald-700 transition">Tours</a>
+      <a href="#destinations" class="nav-link hover:text-emerald-700 transition">Destinations</a>
+      <a href="#about" class="nav-link hover:text-emerald-700 transition">About</a>
+      <a href="#contact" class="nav-link hover:text-emerald-700 transition">Contact</a>
+      <button onclick="openBooking()" class="px-5 py-2 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Book Now</button>
+      <a href="#" onclick="showLogin()" class="hover:text-emerald-700 transition" title="Login"><i class="fa-solid fa-user"></i></a>
+      <a href="#" onclick="showSignup()" class="hover:text-emerald-700 transition" title="Sign Up"><i class="fa-solid fa-user-plus"></i></a>
+    </nav>
+    <button id="menuBtn" class="md:hidden text-2xl text-emerald-900 focus:outline-none">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="fixed inset-0 bg-black/60 z-50 hidden">
+    <div class="absolute right-0 top-0 w-64 bg-white h-full shadow-lg flex flex-col p-6 gap-6">
+      <button id="closeMenu" class="self-end text-2xl text-emerald-900"><i class="fa-solid fa-xmark"></i></button>
+      <a href="#home" class="nav-link-mobile text-lg font-medium">Home</a>
+      <a href="#tours" class="nav-link-mobile text-lg font-medium">Tours</a>
+      <a href="#destinations" class="nav-link-mobile text-lg font-medium">Destinations</a>
+      <a href="#about" class="nav-link-mobile text-lg font-medium">About</a>
+      <a href="#contact" class="nav-link-mobile text-lg font-medium">Contact</a>
+      <button onclick="openBooking();closeMenu()" class="mt-4 px-5 py-2 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Book Now</button>
+    </div>
+  </div>
+</header>
+
+<!-- CONTACT BAR -->
+<div class="bg-emerald-800 text-white text-xs py-2">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row gap-4 items-center justify-center text-center">
+    <span>📞 +63 917 123 4567 | ✉️ info@manilaodysseytours.com</span>
+    <span class="inline-flex items-center gap-1 px-2 py-1 bg-gold-500 text-emerald-900 rounded font-semibold"><i class="fa-solid fa-certificate"></i> DOT Accredited #TOUR-2024-12345</span>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+
+<section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover brightness-75 pointer-events-none" poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-city-with-river-and-bridge-5016-large.mp4" type="video/mp4">
+  </video>
+  <!-- Animated Logo - slides in from left -->
+  <img src="logo.png" alt="Manila Odyssey Tours" class="logo-animate absolute top-24 left-4 md:left-12 w-24 h-28 object-contain z-20 shadow-2xl rounded-lg bg-white/90 p-2" style="animation-delay: 0.3s;">
+  <div class="relative z-10 text-center text-white max-w-2xl mx-auto px-4 py-24">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Discover the Soul of Manila</h1>
+    <p class="text-xl md:text-2xl mb-8 font-medium drop-shadow">Authentic City Tours &bull; Tagaytay &amp; Taal &bull; Cultural Adventures</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#tours" class="px-8 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition text-lg">Explore Our Tours</a>
+      <button onclick="openBooking()" class="px-8 py-3 rounded bg-emerald-800 text-white font-semibold shadow hover:bg-emerald-900 transition text-lg">Book Now</button>
+    </div>
+    <div class="flex gap-4 justify-center mt-8">
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-certificate text-gold-500"></i> DOT Accredited</span>
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-star text-yellow-400"></i> 5-Star Reviews</span>
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-users"></i> 1000+ Happy Travelers</span>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR TOURS -->
+<section id="tours" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Popular Manila Tours</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Handpicked experiences to discover Manila's history, flavors, and vibrant culture.</p>
+    <!-- Search and Filter -->
+    <div class="flex flex-wrap gap-3 justify-center mb-8">
+      <input type="text" id="searchInput" placeholder="Search tours..." class="border rounded-lg px-4 py-2 w-full max-w-xs" aria-label="Search tours">
+<button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="all">All Tours</button>
+      <button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="day">Day Trip Adventures</button>
+      <button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="multi">Extended Packages</button>
+    </div>
+    <div id="toursGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- FEATURED PACKAGES -->
+<section id="packages" class="py-16 bg-emerald-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Featured Packages</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Multi-day escapes for a deeper Manila adventure.</p>
+    <div id="packagesGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Top Destinations</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Explore Manila's iconic landmarks and nearby wonders.</p>
+    <div class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Intramuros" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Intramuros</h3>
+          <p class="text-gray-600 text-sm">The historic walled city, home to Fort Santiago, San Agustin Church, and Spanish-era charm.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" alt="Taal Volcano" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Tagaytay &amp; Taal Volcano</h3>
+          <p class="text-gray-600 text-sm">Breathtaking lake views, cool climate, and the iconic volcano just outside Manila.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Binondo" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Binondo Chinatown</h3>
+          <p class="text-gray-600 text-sm">The world's oldest Chinatown, famous for food crawls and cultural heritage.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="Rizal Park" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Rizal Park</h3>
+          <p class="text-gray-600 text-sm">A national landmark and green oasis in the heart of Manila.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Corregidor Island" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Corregidor Island</h3>
+          <p class="text-gray-600 text-sm">WWII historical site with ruins, tunnels, and panoramic sea views.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=600&q=80" alt="Manila Nightlife" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Manila Nightlife</h3>
+          <p class="text-gray-600 text-sm">Vibrant food crawls, bars, and cultural experiences after dark.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="about" class="py-16 bg-emerald-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gold-400">Why Choose Manila Odyssey Tours?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-user-tie"></i></div>
+        <h3 class="font-bold text-lg mb-2">Professional Local Guides</h3>
+        <p>Our passionate Manila-based team delivers authentic, insightful, and friendly service every time.</p>
+      </div>
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 class="font-bold text-lg mb-2">DOT Accredited & Trusted</h3>
+        <p>Fully licensed, insured, and trusted by 1000+ happy travelers. Your safety and satisfaction are our priority.</p>
+      </div>
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-star"></i></div>
+        <h3 class="font-bold text-lg mb-2">Quality & Value</h3>
+        <p>Transparent pricing, no hidden fees, and exclusive discounts. We create unforgettable Manila memories!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">What Our Guests Say</h2>
+    <p class="text-center text-lg text-gray-600 mb-8">Don't just take our word for it - hear from our 5-star rated travelers!</p>
+    
+    <!-- 5-Star Rating Video Showcase -->
+    <div class="mb-12">
+      <div class="bg-gradient-to-r from-gold-400 to-gold-600 rounded-2xl p-1">
+        <div class="bg-emerald-900 rounded-xl p-8 text-center">
+          <div class="flex justify-center gap-2 mb-4">
+            <i class="fa-solid fa-star text-gold-400 text-3xl"></i>
+            <i class="fa-solid fa-star text-gold-400 text-3xl"></i>
+            <i class="fa-solid fa-star text-gold-400 text-3xl"></i>
+            <i class="fa-solid fa-star text-gold-400 text-3xl"></i>
+            <i class="fa-solid fa-star text-gold-400 text-3xl"></i>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">5-Star Rated Experience</h3>
+          <p class="text-emerald-100 mb-6 max-w-2xl mx-auto">Join over 1000+ happy travelers who rated us 5 stars! Watch their experiences and see why we're Manila's top-rated tour operator.</p>
+          <div class="rounded-xl overflow-hidden shadow-2xl max-w-3xl mx-auto">
+<video id="testimonialVideo" controls class="w-full" poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80">
+              <source src="video.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="flex flex-wrap justify-center gap-4 mt-6">
+            <span class="inline-flex items-center gap-2 bg-white/20 text-white px-4 py-2 rounded-full font-semibold">
+              <i class="fa-solid fa-star text-gold-400"></i> 5-Star Reviews
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/20 text-white px-4 py-2 rounded-full font-semibold">
+              <i class="fa-solid fa-users text-gold-400"></i> 1000+ Happy Travelers
+            </span>
+            <span class="inline-flex items-center gap-2 bg-white/20 text-white px-4 py-2 rounded-full font-semibold">
+              <i class="fa-solid fa-heart text-gold-400"></i> 98% Recommends Us
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Additional 5-Star Reviews Highlights -->
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-emerald-50 rounded-xl p-6 text-center">
+        <div class="flex justify-center gap-1 text-gold-500 text-2xl mb-3">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <h4 class="font-bold text-emerald-900 mb-2">Exceptional Service</h4>
+        <p class="text-gray-600 text-sm">Our professional guides provide personalized attention to make your Manila adventure unforgettable.</p>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-6 text-center">
+        <div class="flex justify-center gap-1 text-gold-500 text-2xl mb-3">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <h4 class="font-bold text-emerald-900 mb-2">Authentic Experiences</h4>
+        <p class="text-gray-600 text-sm">We curate unique cultural adventures that show the real soul of Manila and surrounding areas.</p>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-6 text-center">
+        <div class="flex justify-center gap-1 text-gold-500 text-2xl mb-3">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <h4 class="font-bold text-emerald-900 mb-2">Best Value Tours</h4>
+        <p class="text-gray-600 text-sm">Transparent pricing with exclusive discounts - get the most out of your Manila experience!</p>
+      </div>
+    </div>
+    
+    <div id="testimonialCarousel" class="relative">
+      <div id="testimonialSlides"></div>
+      <div class="flex justify-center gap-2 mt-6">
+        <button id="prevTestimonial" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 hover:bg-emerald-200 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="nextTestimonial" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 hover:bg-emerald-200 flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section id="contact" class="py-16 bg-emerald-50">
+  <div class="max-w-2xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Contact & Booking</h2>
+    <p class="text-center text-lg text-gray-600 mb-8">Ready to explore Manila? Send us a message or book your tour below!</p>
+    <form id="mainBookingForm" class="bg-white rounded-lg shadow p-6 flex flex-col gap-4">
+      <select required class="border rounded px-3 py-2" name="tour">
+        <option value="">Select Tour</option>
+      </select>
+      <input required type="date" name="date" class="border rounded px-3 py-2" min="" />
+      <input required type="number" name="persons" class="border rounded px-3 py-2" min="1" placeholder="Number of Persons" />
+      <input required type="text" name="pickup" class="border rounded px-3 py-2" placeholder="Pickup Location in Manila" />
+      <input required type="text" name="name" class="border rounded px-3 py-2" placeholder="Your Name" />
+      <input required type="email" name="email" class="border rounded px-3 py-2" placeholder="Your Email" />
+      <input required type="tel" name="phone" class="border rounded px-3 py-2" placeholder="Phone Number" />
+      <textarea name="message" class="border rounded px-3 py-2" placeholder="Message (optional)"></textarea>
+      <button type="submit" class="mt-2 px-6 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- VISA PLACEHOLDER - Section injected by JavaScript -->
+<div id="visaSection"></div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-white rounded-lg shadow-lg max-w-md w-full p-6">
+    <button onclick="closeLogin()" class="absolute top-3 right-3 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="text-2xl font-bold mb-6 text-emerald-900">Login</h3>
+    <form id="loginForm" class="flex flex-col gap-4">
+      <input type="email" id="loginEmail" placeholder="Email" class="border rounded-lg px-4 py-3" required>
+      <input type="password" id="loginPassword" placeholder="Password" class="border rounded-lg px-4 py-3" required>
+      <button type="submit" class="bg-emerald-800 text-white py-3 rounded-lg font-semibold hover:bg-emerald-900">Login</button>
+    </form>
+    <p class="mt-4 text-center">No account? <button onclick="showSignup()" class="text-emerald-600 hover:underline">Sign Up</button></p>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-white rounded-lg shadow-lg max-w-md w-full p-6">
+    <button onclick="closeSignup()" class="absolute top-3 right-3 text-2xl"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="text-2xl font-bold mb-6 text-emerald-900">Sign Up</h3>
+    <form id="signupForm" class="flex flex-col gap-4">
+      <input type="text" id="signupName" placeholder="Full Name" class="border rounded-lg px-4 py-3" required>
+      <input type="email" id="signupEmail" placeholder="Email" class="border rounded-lg px-4 py-3" required>
+      <input type="password" id="signupPassword" placeholder="Password" class="border rounded-lg px-4 py-3" required>
+      <button type="submit" class="bg-emerald-800 text-white py-3 rounded-lg font-semibold hover:bg-emerald-900">Sign Up</button>
+    </form>
+    <p class="mt-4 text-center">Have account? <button onclick="showLogin()" class="text-emerald-600 hover:underline">Login</button></p>
+  </div>
+</div>
+
+<!-- WHATSAPP SIM MODAL -->
+<div id="whatsappModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-green-500 w-full max-w-lg h-[80vh] flex flex-col">
+    <div class="bg-green-600 p-4 flex items-center gap-3">
+      <img src="logo.png" alt="Logo" class="h-10 w-10 rounded-full">
+      <div>
+        <h4 class="font-bold text-white">Manila Odyssey Tours</h4>
+        <span class="text-green-100 text-sm">Online</span>
+      </div>
+      <button onclick="closeWhatsApp()" class="ml-auto text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="whatsappChat" class="flex-1 bg-green-50 p-4 overflow-y-auto space-y-4">
+      <!-- Messages will be added by JS -->
+    </div>
+    <div class="p-4 bg-white border-t">
+      <div class="flex gap-2">
+        <input id="whatsappInput" type="text" placeholder="Type a message..." class="flex-1 border rounded-full px-4 py-2 focus:outline-none">
+        <button onclick="sendWhatsAppMessage()" class="bg-green-500 text-white p-3 rounded-full hover:bg-green-600">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="tourModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+
+  <div class="modal bg-white rounded-lg shadow-lg max-w-lg w-full max-h-[90vh] overflow-y-auto relative p-6">
+    <button onclick="closeTourModal()" class="absolute top-3 right-3 text-2xl text-emerald-900 hover:text-gold-500"><i class="fa-solid fa-xmark"></i></button>
+    <div id="tourModalContent"></div>
+  </div>
+</div>
+<div id="bookingModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-white rounded-lg shadow-lg max-w-lg w-full max-h-[90vh] overflow-y-auto relative p-6">
+    <button onclick="closeBooking()" class="absolute top-3 right-3 text-2xl text-emerald-900 hover:text-gold-500 z-10"><i class="fa-solid fa-xmark"></i></button>
+    <!-- Booking Modal Image -->
+    <div class="relative h-48 -mx-6 -mt-6 mb-4 overflow-hidden rounded-t-lg">
+      <img src="https://images.unsplash.com/photo-1564507592333-cde0bfd2ab92?auto=format&fit=crop&w=800&q=80" alt="Manila Tour" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/80 to-transparent"></div>
+      <div class="absolute bottom-4 left-4">
+        <h3 class="text-xl font-bold text-white">Book Your Tour</h3>
+        <p class="text-emerald-100 text-sm">Experience Manila like never before</p>
+      </div>
+    </div>
+    <form id="bookingForm" class="flex flex-col gap-4">
+      <select required class="border rounded px-3 py-2" name="tour">
+        <option value="">Select Tour</option>
+      </select>
+      <input required type="date" name="date" class="border rounded px-3 py-2" min="" />
+      <input required type="number" name="persons" class="border rounded px-3 py-2" min="1" placeholder="Number of Persons" />
+      <input required type="text" name="pickup" class="border rounded px-3 py-2" placeholder="Pickup Location in Manila" />
+      <input required type="text" name="name" class="border rounded px-3 py-2" placeholder="Your Name" />
+      <input required type="email" name="email" class="border rounded px-3 py-2" placeholder="Your Email" />
+      <input required type="tel" name="phone" class="border rounded px-3 py-2" placeholder="Phone Number" />
+      <textarea name="message" class="border rounded px-3 py-2" placeholder="Message (optional)"></textarea>
+      <button type="submit" class="mt-2 px-6 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Send Booking Request</button>
+    </form>
+  </div>
+</div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manila Odyssey Tours</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    body.modal-open { overflow: hidden; }
+    .modal::-webkit-scrollbar { width: 8px; }
+    .modal::-webkit-scrollbar-thumb { background: #eab308; border-radius: 4px; }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      font-size: 2rem;
+      transition: background 0.2s;
+    }
+    .whatsapp-float:hover { background: #128c7e; }
+  </style>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "gold-500": "#eab308",
+            "gold-600": "#ca8a04",
+            "emerald-900": "#064e3b",
+            "emerald-800": "#166534",
+            "emerald-100": "#d1fae5",
+            "emerald-50": "#f0fdf4"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-gray-800 scroll-smooth">
+
+<!-- HEADER / NAVIGATION -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur shadow-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+    <a href="#" class="flex items-center gap-2 font-bold text-2xl text-emerald-900">
+      <span class="fa-solid fa-globe-asia text-gold-500"></span>
+      Manila Odyssey Tours
+    </a>
+    <nav class="hidden md:flex gap-8 items-center font-medium">
+      <a href="#home" class="nav-link hover:text-emerald-700 transition">Home</a>
+      <a href="#tours" class="nav-link hover:text-emerald-700 transition">Tours</a>
+      <a href="#destinations" class="nav-link hover:text-emerald-700 transition">Destinations</a>
+      <a href="#about" class="nav-link hover:text-emerald-700 transition">About</a>
+      <a href="#contact" class="nav-link hover:text-emerald-700 transition">Contact</a>
+      <button onclick="openBooking()" class="ml-4 px-5 py-2 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Book Now</button>
+    </nav>
+    <button id="menuBtn" class="md:hidden text-2xl text-emerald-900 focus:outline-none">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="fixed inset-0 bg-black/60 z-50 hidden">
+    <div class="absolute right-0 top-0 w-64 bg-white h-full shadow-lg flex flex-col p-6 gap-6">
+      <button id="closeMenu" class="self-end text-2xl text-emerald-900"><i class="fa-solid fa-xmark"></i></button>
+      <a href="#home" class="nav-link-mobile text-lg font-medium">Home</a>
+      <a href="#tours" class="nav-link-mobile text-lg font-medium">Tours</a>
+      <a href="#destinations" class="nav-link-mobile text-lg font-medium">Destinations</a>
+      <a href="#about" class="nav-link-mobile text-lg font-medium">About</a>
+      <a href="#contact" class="nav-link-mobile text-lg font-medium">Contact</a>
+      <button onclick="openBooking();closeMenu()" class="mt-4 px-5 py-2 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Book Now</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover brightness-75 pointer-events-none" poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-city-with-river-and-bridge-5016-large.mp4" type="video/mp4">
+  </video>
+  <div class="relative z-10 text-center text-white max-w-2xl mx-auto px-4 py-24">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Discover the Soul of Manila</h1>
+    <p class="text-xl md:text-2xl mb-8 font-medium drop-shadow">Authentic City Tours &bull; Tagaytay &amp; Taal &bull; Cultural Adventures</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#tours" class="px-8 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition text-lg">Explore Our Tours</a>
+      <button onclick="openBooking()" class="px-8 py-3 rounded bg-emerald-800 text-white font-semibold shadow hover:bg-emerald-900 transition text-lg">Book Now</button>
+    </div>
+    <div class="flex gap-4 justify-center mt-8">
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-certificate text-gold-500"></i> DOT Accredited</span>
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-star text-yellow-400"></i> 5-Star Reviews</span>
+      <span class="inline-flex items-center gap-2 bg-white/80 text-emerald-900 px-3 py-1 rounded text-sm font-semibold shadow"><i class="fa-solid fa-users"></i> 1000+ Happy Travelers</span>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR TOURS -->
+<section id="tours" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Popular Manila Tours</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Handpicked experiences to discover Manila's history, flavors, and vibrant culture.</p>
+    <div class="flex flex-wrap gap-3 justify-center mb-8">
+      <button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="all">All</button>
+      <button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="day">Day Tours</button>
+      <button class="filter-btn px-4 py-2 rounded bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200 transition" data-type="multi">Multi-day</button>
+    </div>
+    <div id="toursGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- FEATURED PACKAGES -->
+<section id="packages" class="py-16 bg-emerald-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Featured Packages</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Multi-day escapes for a deeper Manila adventure.</p>
+    <div id="packagesGrid" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Top Destinations</h2>
+    <p class="text-center text-lg text-gray-600 mb-10">Explore Manila's iconic landmarks and nearby wonders.</p>
+    <div class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Intramuros" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Intramuros</h3>
+          <p class="text-gray-600 text-sm">The historic walled city, home to Fort Santiago, San Agustin Church, and Spanish-era charm.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" alt="Taal Volcano" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Tagaytay &amp; Taal Volcano</h3>
+          <p class="text-gray-600 text-sm">Breathtaking lake views, cool climate, and the iconic volcano just outside Manila.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Binondo" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Binondo Chinatown</h3>
+          <p class="text-gray-600 text-sm">The world's oldest Chinatown, famous for food crawls and cultural heritage.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="Rizal Park" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Rizal Park</h3>
+          <p class="text-gray-600 text-sm">A national landmark and green oasis in the heart of Manila.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Corregidor Island" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Corregidor Island</h3>
+          <p class="text-gray-600 text-sm">WWII historical site with ruins, tunnels, and panoramic sea views.</p>
+        </div>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow group">
+        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=600&q=80" alt="Manila Nightlife" class="w-full h-56 object-cover group-hover:scale-105 transition"/>
+        <div class="p-5 bg-white">
+          <h3 class="font-bold text-lg text-emerald-900 mb-1">Manila Nightlife</h3>
+          <p class="text-gray-600 text-sm">Vibrant food crawls, bars, and cultural experiences after dark.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="about" class="py-16 bg-emerald-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gold-400">Why Choose Manila Odyssey Tours?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-user-tie"></i></div>
+        <h3 class="font-bold text-lg mb-2">Professional Local Guides</h3>
+        <p>Our passionate Manila-based team delivers authentic, insightful, and friendly service every time.</p>
+      </div>
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 class="font-bold text-lg mb-2">DOT Accredited & Trusted</h3>
+        <p>Fully licensed, insured, and trusted by 1000+ happy travelers. Your safety and satisfaction are our priority.</p>
+      </div>
+      <div>
+        <div class="text-4xl mb-3"><i class="fa-solid fa-star"></i></div>
+        <h3 class="font-bold text-lg mb-2">Quality & Value</h3>
+        <p>Transparent pricing, no hidden fees, and exclusive discounts. We create unforgettable Manila memories!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-emerald-900">What Our Guests Say</h2>
+    <div id="testimonialCarousel" class="relative">
+      <div id="testimonialSlides"></div>
+      <div class="flex justify-center gap-2 mt-6">
+        <button id="prevTestimonial" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 hover:bg-emerald-200 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="nextTestimonial" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-900 hover:bg-emerald-200 flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section id="contact" class="py-16 bg-emerald-50">
+  <div class="max-w-2xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-emerald-900">Contact & Booking</h2>
+    <p class="text-center text-lg text-gray-600 mb-8">Ready to explore Manila? Send us a message or book your tour below!</p>
+    <form id="mainBookingForm" class="bg-white rounded-lg shadow p-6 flex flex-col gap-4">
+      <select required class="border rounded px-3 py-2" name="tour">
+        <option value="">Select Tour</option>
+      </select>
+      <input required type="date" name="date" class="border rounded px-3 py-2" min="" />
+      <input required type="number" name="persons" class="border rounded px-3 py-2" min="1" placeholder="Number of Persons" />
+      <input required type="text" name="pickup" class="border rounded px-3 py-2" placeholder="Pickup Location in Manila" />
+      <input required type="text" name="name" class="border rounded px-3 py-2" placeholder="Your Name" />
+      <input required type="email" name="email" class="border rounded px-3 py-2" placeholder="Your Email" />
+      <input required type="tel" name="phone" class="border rounded px-3 py-2" placeholder="Phone Number" />
+      <textarea name="message" class="border rounded px-3 py-2" placeholder="Message (optional)"></textarea>
+      <button type="submit" class="mt-2 px-6 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div id="tourModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-white rounded-lg shadow-lg max-w-lg w-full max-h-[90vh] overflow-y-auto relative p-6">
+    <button onclick="closeTourModal()" class="absolute top-3 right-3 text-2xl text-emerald-900 hover:text-gold-500"><i class="fa-solid fa-xmark"></i></button>
+    <div id="tourModalContent"></div>
+  </div>
+</div>
+<div id="bookingModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center">
+  <div class="modal bg-white rounded-lg shadow-lg max-w-lg w-full max-h-[90vh] overflow-y-auto relative p-6">
+    <button onclick="closeBooking()" class="absolute top-3 right-3 text-2xl text-emerald-900 hover:text-gold-500"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="text-xl font-bold mb-4 text-emerald-900">Book Your Tour</h3>
+    <form id="bookingForm" class="flex flex-col gap-4">
+      <select required class="border rounded px-3 py-2" name="tour">
+        <option value="">Select Tour</option>
+      </select>
+      <input required type="date" name="date" class="border rounded px-3 py-2" min="" />
+      <input required type="number" name="persons" class="border rounded px-3 py-2" min="1" placeholder="Number of Persons" />
+      <input required type="text" name="pickup" class="border rounded px-3 py-2" placeholder="Pickup Location in Manila" />
+      <input required type="text" name="name" class="border rounded px-3 py-2" placeholder="Your Name" />
+      <input required type="email" name="email" class="border rounded px-3 py-2" placeholder="Your Email" />
+      <input required type="tel" name="phone" class="border rounded px-3 py-2" placeholder="Phone Number" />
+      <textarea name="message" class="border rounded px-3 py-2" placeholder="Message (optional)"></textarea>
+      <button type="submit" class="mt-2 px-6 py-3 rounded bg-gold-500 text-white font-semibold shadow hover:bg-gold-600 transition">Send Booking Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/639171234567" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- FOOTER -->
+<footer class="bg-emerald-900 text-white py-8 mt-12">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+      <span class="font-bold text-lg">Manila Odyssey Tours</span> &copy; 2026. All rights reserved.
+    </div>
+    <div class="flex gap-4 text-lg">
+      <a href="https://facebook.com" target="_blank" class="hover:text-gold-400"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com" target="_blank" class="hover:text-gold-400"><i class="fa-brands fa-instagram"></i></a>
+      <a href="mailto:info@manilaodysseytours.com" class="hover:text-gold-400"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Expanded Formal Footer -->
+<footer class="bg-emerald-900/95 border-t border-emerald-700 text-white py-12 mt-12">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <a href="#" class="flex items-center gap-2 mb-4 font-bold text-xl">
+          <img src="logo.png" alt="Manila Odyssey Tours" class="h-12 w-14 object-contain">
+        </a>
+        <p class="text-sm leading-relaxed">DOT Accredited Tour Operator #TOUR-2024-12345. Professional guides for authentic Manila experiences.</p>
+        <div class="flex gap-4 mt-4">
+          <a href="tel:+639171234567" class="text-lg hover:text-gold-400"><i class="fa-solid fa-phone"></i></a>
+          <a href="mailto:info@manilaodysseytours.com" class="text-lg hover:text-gold-400"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://wa.me/639171234567" class="text-lg hover:text-gold-400"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#home" class="hover:text-gold-400 transition">Home</a></li>
+          <li><a href="#tours" class="hover:text-gold-400 transition">Tours</a></li>
+          <li><a href="#destinations" class="hover:text-gold-400 transition">Destinations</a></li>
+          <li><a href="#contact" class="hover:text-gold-400 transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4">Legal</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-gold-400 transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition">Terms & Conditions</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition">Booking Policy</a></li>
+          <li><a href="#" class="hover:text-gold-400 transition">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-lg mb-4">Contact Info</h4>
+        <p class="text-sm mb-2">Manila, Philippines</p>
+        <p class="text-sm mb-2">+63 917 123 4567</p>
+        <p class="text-sm mb-2">info@manilaodysseytours.com</p>
+        <span class="inline-flex items-center gap-1 text-xs bg-gold-500/20 px-3 py-1 rounded font-semibold text-gold-400">DOT Accredited</span>
+      </div>
+    </div>
+    <div class="border-t border-emerald-700 pt-6 text-center text-xs">
+      <p>&copy; 2024 Manila Odyssey Tours. All rights reserved. DOT License #TOUR-2024-12345 | Fully Insured & Accredited</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+// ...existing code...
+// (Paste the JavaScript from the previous answer here.)
+// ...existing code...
+</script>
+</body>
+</html>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/639171234567" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- FOOTER -->
+<footer class="bg-emerald-900 text-white py-8 mt-12">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+      <span class="font-bold text-lg">Manila Odyssey Tours</span> &copy; 2026. All rights reserved.
+    </div>
+    <div class="flex gap-4 text-lg">
+      <a href="https://facebook.com" target="_blank" class="hover:text-gold-400"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://instagram.com" target="_blank" class="hover:text-gold-400"><i class="fa-brands fa-instagram"></i></a>
+      <a href="mailto:info@manilaodysseytours.com" class="hover:text-gold-400"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ...existing code...
+// (Paste the JavaScript from the previous answer here.)
+// ...existing code...
+</script>
+</body>
+</html>
