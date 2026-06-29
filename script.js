@@ -1,17 +1,8 @@
-// Video duration control - stop video 45 seconds before end
+// Play testimonial video normally
 document.addEventListener('DOMContentLoaded', function() {
   var video = document.getElementById('testimonialVideo');
   if (video) {
-    video.addEventListener('timeupdate', function() {
-      // If video duration is known and we're within 45 seconds of the end, stop playback
-      if (video.duration && video.duration > 45) {
-        var timeRemaining = video.duration - video.currentTime;
-        if (timeRemaining <= 45 && timeRemaining > 0) {
-          video.currentTime = video.duration - 45;
-          video.pause();
-        }
-      }
-    });
+    video.play().catch(function() {});
   }
 });
 
@@ -271,7 +262,7 @@ window.addEventListener('load', () => {
   // Render testimonials - first slide shows by default (no hidden classes)
   const slides = document.getElementById('testimonialSlides');
   slides.innerHTML = testimonials.map((t, i) => `
-    <div class="testimonial-slide p-8 bg-white rounded-2xl shadow-xl max-w-2xl mx-auto text-center transition-all duration-500 ${i === 0 ? '' : 'opacity-0 translate-x-10'}">
+    <div class="testimonial-slide p-8 bg-white rounded-2xl shadow-xl max-w-2xl mx-auto text-center transition-all duration-500 opacity-0 translate-x-10">
       <div class="flex justify-center gap-1 mb-4 text-gold-500">
         ${'★'.repeat(t.stars)}
       </div>
@@ -279,6 +270,7 @@ window.addEventListener('load', () => {
       <div class="font-bold text-emerald-900">${t.name}</div>
     </div>
   `).join('');
+  slides.firstElementChild.classList.remove('opacity-0', 'translate-x-10');
 
   // Testimonial carousel logic
   let currentTestimonial = 0;
@@ -287,19 +279,15 @@ window.addEventListener('load', () => {
   document.getElementById('prevTestimonial').onclick = () => prevTestimonial();
   
   function nextTestimonial() {
-    document.querySelectorAll('.testimonial-slide').forEach(s => s.classList.add('opacity-0', 'translate-x-10'));
+    document.querySelectorAll('.testimonial-slide').forEach(s => { s.classList.add('opacity-0', 'translate-x-10'); s.classList.remove('-translate-x-10'); });
     currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
-    setTimeout(() => {
-      document.querySelectorAll('.testimonial-slide')[currentTestimonial].classList.remove('opacity-0', 'translate-x-10');
-    }, 50);
+    document.querySelectorAll('.testimonial-slide')[currentTestimonial].classList.remove('opacity-0', 'translate-x-10');
   }
   
   function prevTestimonial() {
-    document.querySelectorAll('.testimonial-slide').forEach(s => s.classList.add('opacity-0', '-translate-x-10'));
+    document.querySelectorAll('.testimonial-slide').forEach(s => { s.classList.add('opacity-0', 'translate-x-10'); s.classList.remove('-translate-x-10'); });
     currentTestimonial = currentTestimonial === 0 ? totalTestimonials - 1 : currentTestimonial - 1;
-    setTimeout(() => {
-      document.querySelectorAll('.testimonial-slide')[currentTestimonial].classList.remove('opacity-0', '-translate-x-10');
-    }, 50);
+    document.querySelectorAll('.testimonial-slide')[currentTestimonial].classList.remove('opacity-0', 'translate-x-10');
   }
 });
 
@@ -422,15 +410,8 @@ document.addEventListener('DOMContentLoaded', function() {
         closeLogin();
         updateUIForLoggedIn(user);
         alert('Login successful! Welcome back, ' + user.name);
-      } else if (email === 'demo@manilaodyssey.com' && password === 'demo123') {
-        // Demo account
-        const demoUser = { name: 'Demo User', email: email };
-        localStorage.setItem('manilaOdysseyUser', JSON.stringify(demoUser));
-        closeLogin();
-        updateUIForLoggedIn(demoUser);
-        alert('Login successful! Welcome back, Demo User');
       } else {
-        alert('Invalid email or password. Try demo@manilaodyssey.com / demo123');
+        alert('Invalid email or password');
       }
     });
   }
@@ -476,6 +457,19 @@ document.addEventListener('DOMContentLoaded', function() {
       alert('Account created successfully! Welcome, ' + name);
     });
   }
+});
+
+// Booking form submission handler
+document.addEventListener('DOMContentLoaded', function() {
+  ['bookingForm', 'mainBookingForm'].forEach(function(id) {
+    var form = document.getElementById(id);
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Booking functionality coming soon!');
+      });
+    }
+  });
 });
 
 function logout() {
